@@ -2,8 +2,8 @@ import { useState } from 'react';
 import './App.css';
 
 // Sanrio Character Flashcards - Card Data
-// Each card: question, answer, difficulty ("easy"/"medium"/"hard"), image (null or "/images/filename.png")
-// To add images: put files in public/images/ and use image: "/images/your-file.png"
+// Each card: question, answer, difficulty ("easy"/"medium"/"hard"), image (null or "/images/filename.ext")
+// To add images: put files in public/images/ and use image: "/images/your-file.png" — no imports needed!
 
 const cardSetTitle = "Sanrio Character Flashcards";
 const cardSetDescription = "Guess the character, learn the facts! How well do you know your Sanrio friends?";
@@ -16,10 +16,10 @@ const cards = [
     image: null,
   },
   {
-    question: "This character loves motorcycles and wearing black. My Melody's rival.",
+    question: "Who is this character?",
     answer: "Kuromi",
     difficulty: "medium",
-    image: null,
+    image: "/images/kuromi.webp",
   },
   {
     question: "A little girl rabbit who always wears a red or pink hood.",
@@ -55,7 +55,13 @@ const cards = [
     question: "A golden retriever who loves pudding and always wears a brown beret.",
     answer: "Pompompurin",
     difficulty: "medium",
-    image: null,
+    image: "/images/pompompurin.jpeg",
+  },
+  {
+    question: "What is the name of this character?",
+    answer: "Usahana",
+    difficulty: "medium",
+    image: "/images/usahana.webp",
   },
   // Add more cards here! Aim for 15-20 total.
 ];
@@ -84,14 +90,16 @@ const App = () => {
         <p className="card-count">Number of cards: {cards.length}</p>
       </div>
 
-      <div className="flashcard" onClick={handleFlip}>
-        <div className="flashcard-inner">
-          {currentCard.image && (
+      <div className="flashcard-wrapper">
+        <div className={`flashcard difficulty-${currentCard.difficulty}`} onClick={handleFlip}>
+          <div className="flashcard-inner">
+          {!isFlipped && currentCard.image && (
             <img src={currentCard.image} alt="" className="flashcard-image" />
           )}
           <p className="flashcard-content">
             {isFlipped ? currentCard.answer : currentCard.question}
           </p>
+          </div>
         </div>
       </div>
 

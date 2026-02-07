@@ -1,5 +1,12 @@
+.App {
+  background: #f5f0fa;
+  padding: 2rem;
+  border-radius: 16px;
+  min-height: 100%;
+}
+
 #root {
-  max-width: 1280px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
@@ -12,57 +19,100 @@
 .card-set-title {
   font-size: 2.75rem;
   margin-bottom: 0.5rem;
+  color: #5c4a6e;
 }
 
 .card-set-description {
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
+  color: #6b5b7a;
 }
 
 .card-count {
   font-size: 1.1rem;
-  color: #666;
+  color: #7a6b89;
+}
+
+.flashcard-wrapper {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  height: 360px;
+  flex-shrink: 0;
 }
 
 .flashcard {
-  background: white;
-  border: 1px solid #ddd;
   border-radius: 12px;
   padding: 2.5rem;
-  margin: 0 auto 2rem;
-  max-width: 520px;
-  min-height: 180px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  color: #222;
+  color: #333;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  border: 2px solid;
+  transition: box-shadow 0.2s ease;
+  overflow-y: auto;
+}
+
+.flashcard:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Difficulty colors */
+.flashcard.difficulty-easy {
+  background: #c8e6c9;
+  border-color: #a5d6a7;
+}
+
+.flashcard.difficulty-medium {
+  background: #ffe0b2;
+  border-color: #ffcc80;
+}
+
+.flashcard.difficulty-hard {
+  background: #f8bbd0;
+  border-color: #f48fb1;
 }
 
 .flashcard-content {
   font-size: 1.35rem;
   margin: 0;
-  color: #222;
+  color: #333;
 }
 
 .flashcard-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
+  width: 100%;
+  min-height: 0;
 }
 
 .flashcard-image {
-  max-width: 200px;
-  max-height: 150px;
+  max-width: 260px;
+  max-height: 200px;
   object-fit: contain;
+  border-radius: 8px;
 }
 
 .next-button {
   padding: 0.75rem 2rem;
   font-size: 1.1rem;
+  background: #d1c4e9;
+  border: 2px solid #b39ddb;
+  color: #4a3863;
+}
+
+.next-button:hover {
+  background: #b39ddb;
+  border-color: #9575cd;
 }
 
 .logo {
