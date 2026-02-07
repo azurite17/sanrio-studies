@@ -2,7 +2,7 @@
 
 Submitted by: **Madison peterkin - Z23582168**
 
-This web app: **Sanrio Character Studies is an interactive flashcards-based learning tool to test your knowledge of Sanrio characters. The app currently features a collection of 13 flashcards with questions ranging from character identification to fun trivia facts, each color-coded by difficulty level (easy - green, medium - yellow, and hard - pink). Users can click on any card to flip it and reveal the answer, with the option to randomly navigate through the deck using the Next button. The application includes both text-based questions and visual card elements with character images to enhance the learning experience. Built with React and styled with a charming pastel aesthetic inspired by Sanrio's design language, it provides an engaging way to deepen your familiarity with your favorite Sanrio friends.**
+This web app: **is an interactive flashcards-based learning tool to test your knowledge of Sanrio characters. The app currently features a collection of 13 flashcards with questions ranging from character identification to fun trivia facts, each color-coded by difficulty level (easy - green, medium - yellow, and hard - pink). Users can click on any card to flip it and reveal the answer, with the option to randomly navigate through the deck using the Next button. The application includes both text-based questions and visual card elements with character images to enhance the learning experience. Built with React and styled with a charming pastel aesthetic inspired by Sanrio's design language, it provides an engaging way to deepen your familiarity with your favorite Sanrio friends.**
 
 Time spent: **7** hours spent in total
 
