@@ -1,15 +1,12 @@
 import { useState } from 'react';
 import './App.css';
 
-// Each card: question, answer, difficulty ("easy"/"medium"/"hard"), image (null or "/images/filename.ext")
-// To add images: put files in public/images/ and use image: "/images/your-file.png" — no imports needed!
-
 const cardSetTitle = "Sanrio Character Studies";
 const cardSetDescription = "Guess the character, learn the facts! How well do you know your Sanrio friends?";
 
 const cards = [
   {
-    question: "This character is a white bobtail kitten who wears a red bow on her left ear.",
+    question: "This character is a cheerful, white kitten who wears a red bow on her left ear.",
     answer: "Hello Kitty",
     difficulty: "easy",
     image: null,
@@ -17,18 +14,18 @@ const cards = [
   {
     question: "Who is this character?",
     answer: "Kuromi",
-    difficulty: "medium",
+    difficulty: "easy",
     image: "/images/kuromi.webp",
   },
   {
-    question: "A little girl rabbit who always wears a red or pink hood.",
+    question: "A kind-hearted girl rabbit who always wears a red or pink hood that covers her ears.",
     answer: "My Melody",
     difficulty: "easy",
     image: null,
   },
   {
-    question: "This character is My Melody's rival and wears a black jester hat with a pink skull.",
-    answer: "Kuromi",
+    question: "This character is an intelligent and curious black cat born in Chocotown.",
+    answer: "Chococat",
     difficulty: "medium",
     image: null,
   },
@@ -39,7 +36,7 @@ const cards = [
     image: null,
   },
   {
-    question: "A shy white puppy with floppy ears that look like wings, born on a cloud.",
+    question: "A shy white puppy with floppy ears that look like wings and a tail that resembles a cinnamon roll.",
     answer: "Cinnamoroll",
     difficulty: "easy",
     image: null,
@@ -47,7 +44,7 @@ const cards = [
   {
     question: "A lazy egg-shaped character who loves pudding.",
     answer: "Gudetama",
-    difficulty: "easy",
+    difficulty: "medium",
     image: null,
   },
   {
@@ -62,7 +59,30 @@ const cards = [
     difficulty: "medium",
     image: "/images/usahana.webp",
   },
-  // Add more cards here! Aim for 15-20 total.
+  {
+    question: "How tall is Hello Kitty in terms of apples?",
+    answer: "5 apples",
+    difficulty: "hard",
+    image: null,
+  },
+  {
+    question: "Charmmy Kitty is the pet of whom?",
+    answer: "Hello Kitty",
+    difficulty: "medium",
+    image: "/images/charmmykitty.png",
+  },
+  {
+    question: "What is the name of Kuromi's sidekick?",
+    answer: "Baku",
+    difficulty: "hard",
+    image: null,
+  },
+  {
+    question: "What type of animal is Keroppi?",
+    answer: "Frog",
+    difficulty: "medium",
+    image: "/images/keroppi.webp",
+  }
 ];
 
 const App = () => {
