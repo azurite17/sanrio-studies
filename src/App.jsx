@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import './App.css';
 
-// Sanrio Character Flashcards - Card Data
 // Each card: question, answer, difficulty ("easy"/"medium"/"hard"), image (null or "/images/filename.ext")
 // To add images: put files in public/images/ and use image: "/images/your-file.png" — no imports needed!
 
-const cardSetTitle = "Sanrio Character Flashcards";
+const cardSetTitle = "Sanrio Character Studies";
 const cardSetDescription = "Guess the character, learn the facts! How well do you know your Sanrio friends?";
 
 const cards = [

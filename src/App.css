@@ -71,6 +71,8 @@
   left: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
   border-radius: 12px;
   padding: 2.5rem;
   box-sizing: border-box;
@@ -82,17 +84,21 @@
   text-align: center;
   border: 2px solid;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .flashcard-front {
-  transform: rotateY(0deg);
+  transform: rotateY(0deg) translateZ(1px);
+  -webkit-transform: rotateY(0deg) translateZ(1px);
 }
 
 .flashcard-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg) translateZ(1px);
 }
 
-/* Difficulty colors - apply to both faces */
+/* Difficulty colors */
 .flashcard.difficulty-easy .flashcard-front,
 .flashcard.difficulty-easy .flashcard-back {
   background: #c8e6c9;
@@ -125,8 +131,12 @@
 .flashcard-image {
   max-width: 260px;
   max-height: 200px;
+  width: auto;
+  height: auto;
   object-fit: contain;
   border-radius: 8px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .next-button {
@@ -182,4 +192,57 @@
 
 .read-the-docs {
   color: #888;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .App {
+    padding: 1rem;
+  }
+
+  #root {
+    padding: 1rem;
+  }
+
+  .card-set-title {
+    font-size: 1.75rem;
+  }
+
+  .card-set-description {
+    font-size: 1rem;
+  }
+
+  .flashcard-wrapper {
+    height: 400px;
+    padding: 0 0.5rem;
+  }
+
+  .flashcard-front,
+  .flashcard-back {
+    padding: 1.5rem;
+  }
+
+  .flashcard-image {
+    max-width: 100%;
+    max-height: 180px;
+  }
+
+  .flashcard-content {
+    font-size: 1.15rem;
+  }
+
+  .next-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flashcard-wrapper {
+    height: 380px;
+  }
+
+  .flashcard-image {
+    max-height: 150px;
+  }
 }
