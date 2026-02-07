@@ -91,14 +91,17 @@ const App = () => {
       </div>
 
       <div className="flashcard-wrapper">
-        <div className={`flashcard difficulty-${currentCard.difficulty}`} onClick={handleFlip}>
+        <div key={currentCardIndex} className={`flashcard difficulty-${currentCard.difficulty} ${isFlipped ? 'flipped' : ''}`} onClick={handleFlip}>
           <div className="flashcard-inner">
-          {!isFlipped && currentCard.image && (
-            <img src={currentCard.image} alt="" className="flashcard-image" />
-          )}
-          <p className="flashcard-content">
-            {isFlipped ? currentCard.answer : currentCard.question}
-          </p>
+            <div className="flashcard-front">
+              {currentCard.image && (
+                <img src={currentCard.image} alt="" className="flashcard-image" />
+              )}
+              <p className="flashcard-content">{currentCard.question}</p>
+            </div>
+            <div className="flashcard-back">
+              <p className="flashcard-content">{currentCard.answer}</p>
+            </div>
           </div>
         </div>
       </div>
