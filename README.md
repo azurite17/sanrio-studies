@@ -39,10 +39,10 @@ The following **additional** features are implemented:
 
 Here's a walkthrough of implemented required features:
 
-<img src='http://i.imgur.com/link/to/your/gif/file.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+![sanrioflashcards](https://github.com/user-attachments/assets/78cda7ff-2114-4873-b37a-a5cfbd05c6f6)
 
 GIF created with ...  
-<!-- [ScreenToGif](https://www.screentogif.com/) for Windows -->
+[ScreenToGif](https://www.screentogif.com/) for Windows
 
 ## Notes
 
