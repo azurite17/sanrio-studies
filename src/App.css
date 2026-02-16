@@ -17,7 +17,7 @@
 }
 
 .card-set-title {
-  font-size: 2.75rem;
+  font-size: 2.6rem;
   margin-bottom: 0.5rem;
   color: #5c4a6e;
 }
@@ -29,7 +29,7 @@
 }
 
 .card-count {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   color: #7a6b89;
 }
 
@@ -37,7 +37,7 @@
   width: 100%;
   max-width: 640px;
   margin: 0 auto 2rem;
-  height: 360px;
+  height: 320px;
   flex-shrink: 0;
   perspective: 1000px;
 }
@@ -129,8 +129,8 @@
 }
 
 .flashcard-image {
-  max-width: 260px;
-  max-height: 200px;
+  max-width: 215px;
+  max-height: 180px;
   width: auto;
   height: auto;
   object-fit: contain;
