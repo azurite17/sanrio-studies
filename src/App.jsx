@@ -94,12 +94,41 @@ const shuffleArray = (array) => {
   return shuffled;
 };
 
+const normalizeForComparison = (str) => {
+  return str
+    .toLowerCase()
+    .replace(/[^\w\s]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ');
+};
+
+const PARTIAL_MATCH_THRESHOLD = 0.75; // Guess must be at least 75% of answer length for partial matches
+
+const checkAnswer = (guess, answer) => {
+  if (!guess || !guess.trim()) return false;
+  const normalizedGuess = normalizeForComparison(guess);
+  const normalizedAnswer = normalizeForComparison(answer);
+  if (normalizedGuess === normalizedAnswer) return true;
+  if (normalizedGuess.includes(normalizedAnswer)) return true; // User typed full answer + extra
+  if (normalizedAnswer.includes(normalizedGuess)) {
+    return normalizedGuess.length >= normalizedAnswer.length * PARTIAL_MATCH_THRESHOLD;
+  }
+  return false;
+};
+
 const App = () => {
   const [orderedCards, setOrderedCards] = useState([...cards]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [userGuess, setUserGuess] = useState('');
+  const [feedback, setFeedback] = useState(null); // null | 'correct' | 'incorrect'
 
   const currentCard = orderedCards[currentCardIndex];
+
+  const resetGuessState = () => {
+    setUserGuess('');
+    setFeedback(null);
+  };
 
   const handleFlip = () => {
     setIsFlipped(!isFlipped);
@@ -109,6 +138,7 @@ const App = () => {
     if (currentCardIndex < orderedCards.length - 1) {
       setCurrentCardIndex(currentCardIndex + 1);
       setIsFlipped(false);
+      resetGuessState();
     }
   };
 
@@ -116,6 +146,7 @@ const App = () => {
     if (currentCardIndex > 0) {
       setCurrentCardIndex(currentCardIndex - 1);
       setIsFlipped(false);
+      resetGuessState();
     }
   };
 
@@ -123,6 +154,13 @@ const App = () => {
     setOrderedCards(shuffleArray(orderedCards));
     setCurrentCardIndex(0);
     setIsFlipped(false);
+    resetGuessState();
+  };
+
+  const handleSubmitGuess = (e) => {
+    e.preventDefault();
+    const isCorrect = checkAnswer(userGuess, currentCard.answer);
+    setFeedback(isCorrect ? 'correct' : 'incorrect');
   };
 
   const isFirstCard = currentCardIndex === 0;
@@ -151,6 +189,48 @@ const App = () => {
           </div>
         </div>
       </div>
+
+      {!isFlipped && (
+        <div className="guess-section">
+          {feedback === null ? (
+            <form onSubmit={handleSubmitGuess} className="guess-form">
+              <label htmlFor="guess-input" className="guess-label">
+                Your guess:
+              </label>
+              <input
+                id="guess-input"
+                type="text"
+                className="guess-input"
+                value={userGuess}
+                onChange={(e) => setUserGuess(e.target.value)}
+                placeholder="Type your answer..."
+                aria-label="Your guess"
+              />
+              <button type="submit" className="nav-button guess-submit">
+                Submit
+              </button>
+            </form>
+          ) : (
+            <div className={`feedback-message feedback-${feedback}`}>
+              {feedback === 'correct' ? (
+                <span>Correct. The answer was: {currentCard.answer}</span>
+              ) : (
+                <div className="feedback-incorrect-content">
+                  <span>Incorrect.</span>
+                  <p className="feedback-hint">Click the flashcard to reveal the answer or</p>
+                  <button
+                    type="button"
+                    className="nav-button guess-try-again"
+                    onClick={() => { setFeedback(null); setUserGuess(''); }}
+                  >
+                    Try Again
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="nav-buttons">
         <button

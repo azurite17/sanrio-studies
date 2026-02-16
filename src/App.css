@@ -178,6 +178,82 @@
   border-color: #9575cd;
 }
 
+.guess-section {
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+
+.guess-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.guess-label {
+  font-size: 1.1rem;
+  color: #5c4a6e;
+  font-weight: 500;
+}
+
+.guess-input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #b39ddb;
+  border-radius: 8px;
+  background: white;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.guess-input:focus {
+  outline: none;
+  border-color: #9575cd;
+}
+
+.guess-submit {
+  min-width: 120px;
+}
+
+.feedback-message {
+  padding: 1rem 1.5rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 2px solid;
+}
+
+.feedback-correct {
+  background: #c8e6c9;
+  border-color: #81c784;
+  color: #2e7d32;
+}
+
+.feedback-incorrect {
+  background: #ffcdd2;
+  border-color: #e57373;
+  color: #c62828;
+}
+
+.feedback-incorrect-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.feedback-hint {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.guess-try-again {
+  margin-top: 0.25rem;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -260,6 +336,16 @@
   .nav-button {
     padding: 0.6rem 1.5rem;
     font-size: 1rem;
+  }
+
+  .guess-section {
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .feedback-message {
+    font-size: 1rem;
+    padding: 0.875rem 1rem;
   }
 }
 
