@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Web Development Project 2 - *Sanrio Character Studies*
 
 Submitted by: **Madison peterkin - Z23582168**
@@ -63,3 +64,6 @@ One challenge I encountered was implementing the card flip animation to work smo
     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
     See the License for the specific language governing permissions and
     limitations under the License.
+=======
+
+>>>>>>> a93ec7c3e3178feac0524f9322e5c10db7291e00
