@@ -85,18 +85,28 @@ const cards = [
   }
 ];
 
+const shuffleArray = (array) => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
 const App = () => {
+  const [orderedCards, setOrderedCards] = useState([...cards]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  const currentCard = cards[currentCardIndex];
+  const currentCard = orderedCards[currentCardIndex];
 
   const handleFlip = () => {
     setIsFlipped(!isFlipped);
   };
 
   const handleNext = () => {
-    if (currentCardIndex < cards.length - 1) {
+    if (currentCardIndex < orderedCards.length - 1) {
       setCurrentCardIndex(currentCardIndex + 1);
       setIsFlipped(false);
     }
@@ -109,15 +119,21 @@ const App = () => {
     }
   };
 
+  const handleShuffle = () => {
+    setOrderedCards(shuffleArray(orderedCards));
+    setCurrentCardIndex(0);
+    setIsFlipped(false);
+  };
+
   const isFirstCard = currentCardIndex === 0;
-  const isLastCard = currentCardIndex === cards.length - 1;
+  const isLastCard = currentCardIndex === orderedCards.length - 1;
 
   return (
     <div className="App">
       <div className="header">
         <h1 className="card-set-title">{cardSetTitle}</h1>
         <p className="card-set-description">{cardSetDescription}</p>
-        <p className="card-count">Number of cards: {cards.length}</p>
+        <p className="card-count">Number of cards: {orderedCards.length}</p>
       </div>
 
       <div className="flashcard-wrapper">
@@ -144,6 +160,13 @@ const App = () => {
           aria-label="Previous card"
         >
           Previous
+        </button>
+        <button
+          className="nav-button nav-button-shuffle"
+          onClick={handleShuffle}
+          aria-label="Shuffle cards"
+        >
+          Shuffle
         </button>
         <button
           className="nav-button"
