@@ -96,10 +96,21 @@ const App = () => {
   };
 
   const handleNext = () => {
-    const randomIndex = Math.floor(Math.random() * cards.length);
-    setCurrentCardIndex(randomIndex);
-    setIsFlipped(false);
+    if (currentCardIndex < cards.length - 1) {
+      setCurrentCardIndex(currentCardIndex + 1);
+      setIsFlipped(false);
+    }
   };
+
+  const handlePrevious = () => {
+    if (currentCardIndex > 0) {
+      setCurrentCardIndex(currentCardIndex - 1);
+      setIsFlipped(false);
+    }
+  };
+
+  const isFirstCard = currentCardIndex === 0;
+  const isLastCard = currentCardIndex === cards.length - 1;
 
   return (
     <div className="App">
@@ -125,9 +136,24 @@ const App = () => {
         </div>
       </div>
 
-      <button className="next-button" onClick={handleNext}>
-        Next
-      </button>
+      <div className="nav-buttons">
+        <button
+          className="nav-button"
+          onClick={handlePrevious}
+          disabled={isFirstCard}
+          aria-label="Previous card"
+        >
+          Previous
+        </button>
+        <button
+          className="nav-button"
+          onClick={handleNext}
+          disabled={isLastCard}
+          aria-label="Next card"
+        >
+          Next
+        </button>
+      </div>
     </div>
   )
 }
