@@ -60,7 +60,7 @@ const cards = [
     image: "/images/usahana.webp",
   },
   {
-    question: "How tall is Hello Kitty in terms of apples?",
+    question: "How tall is Hello Kitty in terms of apples? Hint: Answer in the format of 'X apples'",
     answer: "5 apples",
     difficulty: "hard",
     image: null,
@@ -104,6 +104,8 @@ const normalizeForComparison = (str) => {
 
 const PARTIAL_MATCH_THRESHOLD = 0.75; // Guess must be at least 75% of answer length for partial matches
 
+const getCardKey = (card) => `${card.question}|${card.answer}`;
+
 const checkAnswer = (guess, answer) => {
   if (!guess || !guess.trim()) return false;
   const normalizedGuess = normalizeForComparison(guess);
@@ -124,8 +126,11 @@ const App = () => {
   const [feedback, setFeedback] = useState(null); // null | 'correct' | 'incorrect'
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
+  const [masteredCardKeys, setMasteredCardKeys] = useState(new Set());
 
-  const currentCard = orderedCards[currentCardIndex];
+  const pool = orderedCards.filter((c) => !masteredCardKeys.has(getCardKey(c)));
+  const currentCard = pool[currentCardIndex];
+  const masteredCards = cards.filter((c) => masteredCardKeys.has(getCardKey(c)));
 
   const resetGuessState = () => {
     setUserGuess('');
@@ -137,7 +142,7 @@ const App = () => {
   };
 
   const handleNext = () => {
-    if (currentCardIndex < orderedCards.length - 1) {
+    if (currentCardIndex < pool.length - 1) {
       setCurrentCardIndex(currentCardIndex + 1);
       setIsFlipped(false);
       resetGuessState();
@@ -150,6 +155,14 @@ const App = () => {
       setIsFlipped(false);
       resetGuessState();
     }
+  };
+
+  const handleMarkMastered = () => {
+    if (!currentCard) return;
+    setMasteredCardKeys((prev) => new Set([...prev, getCardKey(currentCard)]));
+    setCurrentCardIndex((prev) => Math.min(prev, Math.max(0, pool.length - 2)));
+    setIsFlipped(false);
+    resetGuessState();
   };
 
   const handleShuffle = () => {
@@ -173,20 +186,26 @@ const App = () => {
   };
 
   const isFirstCard = currentCardIndex === 0;
-  const isLastCard = currentCardIndex === orderedCards.length - 1;
+  const isLastCard = currentCardIndex === pool.length - 1;
 
   return (
     <div className="App">
       <div className="header">
         <h1 className="card-set-title">{cardSetTitle}</h1>
         <p className="card-set-description">{cardSetDescription}</p>
-        <p className="card-count">Number of cards: {orderedCards.length}</p>
+        <p className="card-count">Cards remaining: {pool.length} {masteredCards.length > 0 && `(${masteredCards.length} mastered)`}</p>
         <div className="streak-counters">
           <span className="streak-current">Current streak: {currentStreak}</span>
           <span className="streak-longest">Longest streak: {longestStreak}</span>
         </div>
       </div>
 
+      {pool.length === 0 ? (
+        <div className="all-mastered-message">
+          <p>All cards mastered! 🎉</p>
+        </div>
+      ) : (
+        <>
       <div className="flashcard-wrapper">
         <div key={currentCardIndex} className={`flashcard difficulty-${currentCard.difficulty} ${isFlipped ? 'flipped' : ''}`} onClick={handleFlip}>
           <div className="flashcard-inner">
@@ -270,6 +289,32 @@ const App = () => {
           Next
         </button>
       </div>
+
+      <div className="card-actions">
+        <button
+          type="button"
+          className="nav-button nav-button-mastered nav-button-small"
+          onClick={handleMarkMastered}
+          aria-label="Mark as mastered"
+        >
+          Mark as mastered
+        </button>
+      </div>
+        </>
+      )}
+
+      {masteredCards.length > 0 && (
+        <section className="mastered-list" aria-label="Mastered cards">
+          <h2 className="mastered-list-title">Mastered cards</h2>
+          <ul className="mastered-list-items">
+            {masteredCards.map((card) => (
+              <li key={getCardKey(card)} className="mastered-list-item">
+                {card.answer}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }
