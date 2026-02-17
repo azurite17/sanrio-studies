@@ -102,7 +102,7 @@ const normalizeForComparison = (str) => {
     .replace(/\s+/g, ' ');
 };
 
-const PARTIAL_MATCH_THRESHOLD = 0.65; // Guess must be at least 75% of answer length for partial matches
+const PARTIAL_MATCH_THRESHOLD = 0.66; // Guess must be at least 66% of answer length for partial matches
 
 const getCardKey = (card) => `${card.question}|${card.answer}`;
 
@@ -203,6 +203,7 @@ const App = () => {
       {pool.length === 0 ? (
         <div className="all-mastered-message">
           <p>All cards mastered! 🎉</p>
+          <p>Restart the page to start the deck again :3 </p>
         </div>
       ) : (
         <>
