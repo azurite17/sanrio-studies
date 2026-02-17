@@ -6,11 +6,9 @@
   color-scheme: light dark;
   color: #4a3863;
   background-color: #e8e0f0;
-  background-image:
-    radial-gradient(circle at 20% 80%, rgba(248, 187, 208, 0.4) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(200, 230, 201, 0.4) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(255, 224, 178, 0.3) 0%, transparent 40%),
-    repeating-radial-gradient(circle at 0 0, transparent 0, transparent 40px, rgba(211, 196, 233, 0.15) 40px, rgba(211, 196, 233, 0.15) 41px);
+  background-image: url('/images/background.jpeg');
+  background-size: cover;
+  background-position: center;
   background-attachment: fixed;
 
   font-synthesis: none;
@@ -64,12 +62,10 @@ button:focus-visible {
   :root {
     color: #4a3863;
     background-color: #e8e0f0;
-    background-image:
-      radial-gradient(circle at 20% 80%, rgba(248, 187, 208, 0.4) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(200, 230, 201, 0.4) 0%, transparent 50%),
-      radial-gradient(circle at 40% 40%, rgba(255, 224, 178, 0.3) 0%, transparent 40%),
-      repeating-radial-gradient(circle at 0 0, transparent 0, transparent 40px, rgba(211, 196, 233, 0.15) 40px, rgba(211, 196, 233, 0.15) 41px);
-  background-attachment: fixed;
+    background-image: url('/images/background.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
   a:hover {
     color: #747bff;

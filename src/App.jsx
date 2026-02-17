@@ -102,7 +102,7 @@ const normalizeForComparison = (str) => {
     .replace(/\s+/g, ' ');
 };
 
-const PARTIAL_MATCH_THRESHOLD = 0.75; // Guess must be at least 75% of answer length for partial matches
+const PARTIAL_MATCH_THRESHOLD = 0.65; // Guess must be at least 75% of answer length for partial matches
 
 const getCardKey = (card) => `${card.question}|${card.answer}`;
 
@@ -237,6 +237,7 @@ const App = () => {
                 onChange={(e) => setUserGuess(e.target.value)}
                 placeholder="Type your answer..."
                 aria-label="Your guess"
+                autoComplete="off"
               />
               <button type="submit" className="nav-button guess-submit">
                 Submit
