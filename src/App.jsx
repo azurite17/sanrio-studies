@@ -122,6 +122,8 @@ const App = () => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [userGuess, setUserGuess] = useState('');
   const [feedback, setFeedback] = useState(null); // null | 'correct' | 'incorrect'
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
 
   const currentCard = orderedCards[currentCardIndex];
 
@@ -161,6 +163,13 @@ const App = () => {
     e.preventDefault();
     const isCorrect = checkAnswer(userGuess, currentCard.answer);
     setFeedback(isCorrect ? 'correct' : 'incorrect');
+    if (isCorrect) {
+      const newStreak = currentStreak + 1;
+      setCurrentStreak(newStreak);
+      setLongestStreak((prev) => Math.max(prev, newStreak));
+    } else {
+      setCurrentStreak(0);
+    }
   };
 
   const isFirstCard = currentCardIndex === 0;
@@ -172,6 +181,10 @@ const App = () => {
         <h1 className="card-set-title">{cardSetTitle}</h1>
         <p className="card-set-description">{cardSetDescription}</p>
         <p className="card-count">Number of cards: {orderedCards.length}</p>
+        <div className="streak-counters">
+          <span className="streak-current">Current streak: {currentStreak}</span>
+          <span className="streak-longest">Longest streak: {longestStreak}</span>
+        </div>
       </div>
 
       <div className="flashcard-wrapper">

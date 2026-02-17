@@ -33,6 +33,20 @@
   color: #7a6b89;
 }
 
+.streak-counters {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #5c4a6e;
+}
+
+.streak-current,
+.streak-longest {
+  font-weight: 500;
+}
+
 .flashcard-wrapper {
   width: 100%;
   max-width: 640px;
@@ -312,6 +326,12 @@
 
   .card-set-description {
     font-size: 1rem;
+  }
+
+  .streak-counters {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
   }
 
   .flashcard-wrapper {
