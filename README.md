@@ -1,53 +1,60 @@
-<<<<<<< HEAD
-# Web Development Project 2 - *Sanrio Character Studies*
+# Web Development Project 3 - *Sanrio Character Studies*
 
-Submitted by: **Madison peterkin - Z23582168**
+Submitted by: **Madison Peterkin**
 
-This web app: **is an interactive flashcards-based learning tool to test your knowledge of Sanrio characters. The app currently features a collection of 13 flashcards with questions ranging from character identification to fun trivia facts, each color-coded by difficulty level (easy - green, medium - yellow, and hard - pink). Users can click on any card to flip it and reveal the answer, with the option to randomly navigate through the deck using the Next button. The application includes both text-based questions and visual card elements with character images to enhance the learning experience. Built with React and styled with a charming pastel aesthetic inspired by Sanrio's design language, it provides an engaging way to deepen your familiarity with your favorite Sanrio friends.**
+This web app: **is an interactive flashcard tool for studying Sanrio characters. You see a question and/or image on the front, type your guess, and submit before flipping the card to see the answer. It gives correct or incorrect feedback, lets you try again when wrong, and uses flexible matching (case-insensitive, ignores punctuation) with a 66% length threshold so short guesses are rejected. You can move through cards with Previous and Next, shuffle the deck, and mark cards as mastered to remove them from the deck. It tracks your current and longest correct streak and lists mastered cards at the bottom. There is a “Try again” option when the answer is wrong instead of auto-revealing and autocomplete is disabled on the guess input. The design uses a pastel Sanrio aesthetic with difficulty-colored cards and a custom background image.**
 
-Time spent: **7** hours spent in total
+Time spent: **5** hours spent in total
 
 ## Required Features
 
 The following **required** functionality is completed:
 
+- [x] **The user can enter their guess into an input box *before* seeing the flipside of the card**
+  - Application features a clearly labeled input box with a submit button where users can type in a guess
+  - Clicking on the submit button with an **incorrect** answer shows visual feedback that it is wrong 
+  -  Clicking on the submit button with a **correct** answer shows visual feedback that it is correct
+- [x] **The user can navigate through an ordered list of cardss**
+  - A forward/next button displayed on the card navigates to the next card in a set sequence when clicked
+  - A previous/back button displayed on the card returns to the previous card in the set sequence when clicked
+  - Both the next and back buttons should have some visual indication that the user is at the beginning or end of the list (for example, graying out and no longer being available to click), not allowing for wrap-around navigation
 
-- [x] **The app displays the title of the card set, a short description, and the total number of cards**
-  - [x] Title of card set is displayed 
-  - [x] A short description of the card set is displayed 
-  - [x] A list of card pairs is created
-  - [x] The total number of cards in the set is displayed 
-  - [x] Card set is represented as a list of card pairs (an array of dictionaries where each dictionary contains the question and answer is perfectly fine)
-- [x] **A single card at a time is displayed**
-  - [x] Only one half of the information pair is displayed at a time
-- [x] **Clicking on the card flips the card over, showing the corresponding component of the information pair**
-  - [x] Clicking on a card flips it over, showing the back with corresponding information 
-  - [x] Clicking on a flipped card again flips it back, showing the front
-- [x] **Clicking on the next button displays a random new card**
 
 The following **optional** features are implemented:
 
-- [x] Cards contain images in addition to or in place of text
-  - [x] Some or all cards have images in place of or in addition to text
-- [x] Cards have different visual styles such as color based on their category
-  - [x] Difficulty: Easy/medium/hard
+- [x] Users can use a shuffle button to randomize the order of the cards
+  - Cards should remain in the same sequence (**NOT** randomized) unless the shuffle button is clicked 
+  - Cards should change to a random sequence once the shuffle button is clicked
+- [x] A user’s answer may be counted as correct even when it is slightly different from the target answer
+  - Answers are considered correct even if they only partially match the answer on the card 
+  - Examples: ignoring uppercase/lowercase discrepancies, ignoring punctuation discrepancies, matching only for a particular part of the answer rather than the whole answer
+- [x] A counter displays the user’s current and longest streak of correct responses
+  - The current counter increments when a user guesses an answer correctly
+  - The current counter resets to 0 when a user guesses an answer incorrectly
+  - A separate counter tracks the longest streak, updating if the value of the current streak counter exceeds the value of the longest streak counter 
+- [x] A user can mark a card that they have mastered and have it removed from the pool of displayed cards
+  - The user can mark a card to indicate that it has been mastered
+  - Mastered cards are removed from the pool of displayed cards and added to a list of mastered cards
+
 
 The following **additional** features are implemented:
 
-* [x] The app is compatible with mobile devices
+* [x] Subtle hover styles on cards and buttons
 
 ## Video Walkthrough
 
-Here's a walkthrough of implemented required features:
+Here's a walkthrough of implemented user stories:
 
-![sanrioflashcards](https://github.com/user-attachments/assets/78cda7ff-2114-4873-b37a-a5cfbd05c6f6)
+![sanriocards2](https://github.com/user-attachments/assets/64c88c17-4191-4d01-b3db-b9d07e645b36)
+
 
 GIF created with ...  
+
 [ScreenToGif](https://www.screentogif.com/) for Windows
 
 ## Notes
 
-One challenge I encountered was implementing the card flip animation to work smoothly while ensuring the card state reset properly between transitions. To prevent the answer from displaying on the next card after clicking the Next button, I had to add logic to reset the flip state whenever a new card is loaded, maintaining a clean user experience as users navigate through the deck. 
+One challenge was fine-tuning the flexible answer matching so that short guesses like "g" for Gudetama are rejected while reasonable partial matches still count. I fixed this by adding a 66% length threshold. 
 
 ## License
 
@@ -64,6 +71,3 @@ One challenge I encountered was implementing the card flip animation to work smo
     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
     See the License for the specific language governing permissions and
     limitations under the License.
-=======
-
->>>>>>> a93ec7c3e3178feac0524f9322e5c10db7291e00
